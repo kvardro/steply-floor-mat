@@ -51,7 +51,9 @@ steply/
 3. Open `http://localhost:8000`.
 4. Press the mat (or the mat simulator) and tap **Start session**.
 
-**No mat?** Tick **Test mode** on the intro screen and click tiles on screen. The quadrant you click (top-left, bottom-right, …) simulates where the foot landed.
+**Mat simulator:** no physical mat is needed. The simulator is available at [EricChen0701/Smart_Mat_Simulator](https://github.com/EricChen0701/Smart_Mat_Simulator). It writes presses to Firebase in the format described below, so use the same Firebase project and `groupId` in both apps.
+
+**No mat or simulator?** Tick **Test mode** on the intro screen and click tiles on screen. The quadrant you click (top-left, bottom-right, …) simulates where the foot landed.
 
 ## Data format
 
