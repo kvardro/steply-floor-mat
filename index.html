@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steply – Balance Session</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK (same version as the roach demo) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <!-- Provides the global `firebaseConfig` -->
+    <script src="firebase-config.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="logo"></span> Steply</div>
+    <div class="conn" id="conn"><span class="dot"></span><span id="connText">Connecting to mat…</span></div>
+</header>
+
+<main>
+    <!-- Intro -->
+    <section id="introView" class="view">
+        <h1>Find your balance</h1>
+        <p class="sub">A 10-step guided foot placement session.</p>
+        <ol class="how">
+            <li>Stand on the <strong>middle tile</strong> with <strong>both feet</strong>.</li>
+            <li>A neighbouring tile lights up with a <strong>left or right foot</strong> symbol.</li>
+            <li>Move <strong>only that foot</strong> there within <strong id="limitLabel">4</strong> seconds – the other foot stays where it is.</li>
+            <li>After 10 prompts you get your performance report.</li>
+        </ol>
+        <button id="startBtn" class="btn primary">Start session</button>
+        <label class="test-toggle"><input type="checkbox" id="testMode"> Test mode (click tiles on screen instead of using the mat)</label>
+    </section>
+
+    <!-- Session -->
+    <section id="sessionView" class="view hidden">
+        <div class="session-head">
+            <div><span class="label">Step</span> <strong id="stepLabel">0 / 10</strong></div>
+            <div class="progress"><div id="stepBar"></div></div>
+            <div><span class="label">Hits</span> <strong id="hitLabel">0</strong></div>
+        </div>
+
+        <div id="instruction" class="instruction">Stand in the middle tile</div>
+        <div class="timer"><div id="timerBar"></div></div>
+
+        <div id="grid" class="grid"></div>
+        <button id="abortBtn" class="btn ghost small">Quit session</button>
+    </section>
+
+    <!-- Results -->
+    <section id="resultView" class="view hidden">
+        <h1>Session report</h1>
+        <div id="verdict" class="verdict"></div>
+
+        <div class="cards" id="summaryCards"></div>
+
+        <h2>Where you stepped</h2>
+        <div class="two-col">
+            <div>
+                <div id="heatmap" class="grid heat"></div>
+                <p class="caption">Tile result: ✔ correct, ✖ wrong tile, ⏱ timed out. Marker shows where the foot landed on the tile.</p>
+            </div>
+            <div id="insights" class="insights"></div>
+        </div>
+
+        <h2>Per-step log</h2>
+        <div class="table-wrap"><table id="logTable"></table></div>
+
+        <div class="actions">
+            <button id="againBtn" class="btn primary">Try again</button>
+            <button id="homeBtn" class="btn ghost">Back</button>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
